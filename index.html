@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAI Password Generator</title>
+  <meta name="description" content="Generate strong, secure passwords instantly with ZAI Password Generator." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark">
+
+  <!-- Theme toggle button, fixed in the corner -->
+  <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light mode">
+    <span class="theme-icon" aria-hidden="true">🌙</span>
+  </button>
+
+  <main class="page">
+    <div class="card" role="region" aria-labelledby="appTitle">
+
+      <!-- Header -->
+      <header class="card-header">
+        <div class="logo-mark" aria-hidden="true">ZAI</div>
+        <h1 id="appTitle">ZAI Password Generator</h1>
+        <p class="subtitle">Create strong passwords in seconds.</p>
+      </header>
+
+      <!-- Password display -->
+      <section class="password-display" aria-label="Generated password">
+        <div class="password-box">
+          <input
+            type="text"
+            id="passwordOutput"
+            class="password-text"
+            value="Click Generate to start"
+            readonly
+            aria-label="Generated password"
+          />
+          <button id="toggleVisibility" class="icon-btn" type="button" aria-label="Show password" aria-pressed="false">
+            <span id="eyeIcon" aria-hidden="true">👁️</span>
+          </button>
+          <button id="copyBtn" class="icon-btn" type="button" aria-label="Copy password to clipboard">
+            <span id="copyIcon" aria-hidden="true">📋</span>
+          </button>
+        </div>
+
+        <!-- Live region so screen readers announce copy confirmation -->
+        <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+
+        <button id="generateBtn" class="btn-primary" type="button">
+          ⚡ Generate Password
+        </button>
+      </section>
+
+      <!-- Strength + score -->
+      <section class="strength-section" aria-label="Password strength">
+        <div class="strength-header">
+          <span id="strengthLabel" class="strength-label">Strength: —</span>
+          <span id="scoreLabel" class="score-label">Security Score: 0/100</span>
+        </div>
+        <div class="strength-bar-track" role="progressbar" aria-label="Password strength meter"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="strengthBarTrack">
+          <div id="strengthBarFill" class="strength-bar-fill"></div>
+        </div>
+      </section>
+
+      <!-- Options -->
+      <section class="options-section" aria-label="Password options">
+
+        <div class="option-group">
+          <div class="option-row">
+            <label for="lengthSlider">Password Length</label>
+            <span id="lengthValue" class="length-value">16</span>
+          </div>
+          <input
+            type="range"
+            id="lengthSlider"
+            min="8"
+            max="64"
+            value="16"
+            aria-label="Password length"
+          />
+        </div>
+
+        <div class="option-group checkbox-group">
+          <div class="checkbox-item">
+            <input type="checkbox" id="useUppercase" checked />
+            <label for="useUppercase">Uppercase Letters (A-Z)</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="useLowercase" checked />
+            <label for="useLowercase">Lowercase Letters (a-z)</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="useNumbers" checked />
+            <label for="useNumbers">Numbers (0-9)</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="useSymbols" checked />
+            <label for="useSymbols">Symbols (!@#$%^&*)</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security tip -->
+      <section class="tip-section" aria-label="Security tip">
+        <p class="tip-heading">🧠 ZAI Security Tip</p>
+        <p id="securityTip" class="tip-text">Generate a password to see a personalized tip.</p>
+        <p class="tip-general">General tip: never reuse an important password across multiple accounts.</p>
+      </section>
+
+    </div>
+
+    <footer class="page-footer">
+      <p>ZAI Password Generator — part of the ZAI project series. Runs entirely in your browser.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
